@@ -48,6 +48,8 @@ pub mod notification_proxy;
 #[cfg(feature = "syslog_relay")]
 pub mod os_trace_relay;
 mod pairing_file;
+#[cfg(feature = "remote_pairing")]
+pub mod pairing_host;
 #[cfg(feature = "pcapd")]
 pub mod pcapd;
 #[cfg(feature = "preboard_service")]
