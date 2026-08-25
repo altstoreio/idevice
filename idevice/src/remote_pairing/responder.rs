@@ -225,7 +225,7 @@ impl<R: super::RpPairingSocketProvider> PairableHost<R> {
                             "minimumSupportedWireProtocolVersion": 8,
                             "deviceOptions": {
                                 "allowsPairSetup": true,
-                                "allowsPinlessPairing": false,
+                                "allowsPinlessPairing": true,
                                 "allowsIncomingTunnelConnections": false,
                                 "allowsUpgradeOfLockdownPairings": false,
                                 "allowsSharingSensitiveInfo": false
@@ -261,7 +261,8 @@ impl<R: super::RpPairingSocketProvider> PairableHost<R> {
         let mut salt = [0u8; 16];
         rand::rng().fill_bytes(&mut salt);
 
-        let pin = format!("{:06}", rand::rng().random_range(0..1_000_000));
+        // Fixed PIN, so the user never sees a code and pairing only needs the device passcode.
+        let pin = "000000".to_string();
         let verifier = srp_client.compute_verifier(SRP_USERNAME, pin.as_bytes(), &salt);
 
         let (b_priv, b_pub) = loop {
