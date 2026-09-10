@@ -16,7 +16,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "IDevice",
-            path: "IDevice.xcframework"
+            url: "https://github.com/altstoreio/idevice/releases/download/v0.1.67/IDevice.xcframework.zip",
+            checksum: "f57f1a7625f40c20bc74d99a85211b8b7f2e7219dc181df212af2d3851c47d14"
         ),
     ]
 )
